@@ -1,0 +1,235 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>The Fashion Wardrobe - Futuristic Shop</title>  
+    <style>  
+        :root {  
+            --primary: #181818;  
+            --secondary: #ff6b6b;  
+            --accent: #4fd1c5;  
+            --dark: #2d3748;  
+            --light: #f8fafc;  
+        }  
+
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+            font-family: 'Segoe UI', sans-serif;  
+        }  
+
+        body {  
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);  
+            color: var(--light);  
+        }  
+
+        header {  
+            padding: 1rem 5%;  
+            background: rgba(0, 0, 0, 0.8);  
+            backdrop-filter: blur(10px);  
+            position: fixed;  
+            width: 100%;  
+            top: 0;  
+            z-index: 1000;  
+            display: flex;  
+            justify-content: space-between;  
+            align-items: center;  
+        }  
+
+        .logo {  
+            font-size: 2rem;  
+            font-weight: bold;  
+            background: linear-gradient(45deg, var(--primary), var(--accent));  
+            -webkit-background-clip: text;  
+            -webkit-text-fill-color: transparent;  
+        }  
+
+        .nav-links {  
+            display: flex;  
+            gap: 2rem;  
+        }  
+
+        .nav-links a {  
+            color: var(--light);  
+            text-decoration: none;  
+            transition: color 0.3s;  
+        }  
+
+        .nav-links a:hover {  
+            color: var(--primary);  
+        }  
+
+        .main-content {  
+            margin-top: 100px;  
+            padding: 2rem 5%;  
+        }  
+
+        .categories-grid {  
+            display: grid;  
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  
+            gap: 2rem;  
+            padding: 2rem 0;  
+        }  
+
+        .category-card {  
+            background: rgba(255, 255, 255, 0.05);  
+            border-radius: 15px;  
+            padding: 1.5rem;  
+            transition: transform 0.3s, box-shadow 0.3s;  
+            cursor: pointer;  
+            backdrop-filter: blur(10px);  
+        }  
+
+        .category-card:hover {  
+            transform: translateY(-5px);  
+            box-shadow: 0 10px 20px rgba(107, 2, 2, 0.3);  
+        }  
+
+        .category-image {  
+            width: 100%;  
+            height: 200px;  
+            object-fit: cover;  
+            border-radius: 10px;  
+            margin-bottom: 1rem;  
+        }  
+
+        .subcategories {  
+            max-height: 0;  
+            overflow: hidden;  
+            transition: max-height 0.3s ease-out;  
+        }  
+
+        .subcategories.active {  
+            max-height: 500px;  
+        }  
+
+        .subcategory-item {  
+            padding: 0.5rem;  
+            margin: 0.3rem 0;  
+            background: rgba(205, 20, 20, 0.2); /* More visible */  
+            border-radius: 5px;  
+            transition: background 0.3s;  
+        }  
+
+        .subcategory-item:hover {  
+            background: rgba(233, 226, 226, 0.418); /* Fixed syntax error */  
+        }  
+
+        footer {  
+            background: rgba(0, 0, 0, 0.8);  
+            padding: 2rem 5%;  
+            text-align: center;  
+            margin-top: 3rem;  
+        }  
+
+        .cart-counter {  
+            background: var(--primary);  
+            padding: 0.2rem 0.5rem;  
+            border-radius: 50%;  
+        }  
+
+        @media (max-width: 768px) {  
+            .nav-links {  
+                display: none;  /* Adjust this based on your responsive design needs */  
+            }  
+        }  
+    </style>  
+</head>  
+<body>  
+    <header>  
+        <div class="logo">THE FASHION WARDROBE</div>  
+        <nav class="nav-links">  
+            <a href="">Home</a>  
+            <a href="">Categories</a>  
+            <a href="">About</a>  
+            <a href="">Contact</a>  
+            <a href="">Cart (<span class="cart-counter">0</span>)</a>  
+        </nav>  
+    </header>  
+
+    <main class="main-content">  
+        <h1>Explore Our Collections</h1>  
+
+        <div class="categories-grid">  
+            <!-- Men's Clothing -->  
+            <div class="category-card">  
+                <a href="men.html" style="display: block; color: inherit; text-decoration: none;">  
+                    <img src="images folder/trousers/trtitle.jpg" class="category-image" alt="Men's Clothing">  
+                    <h2 onclick="toggleSubcategories(this)">Men's Clothing ▼</h2>  
+                </a>  
+                <div class="subcategories">  
+                    <div class="subcategory-item"><a href="tshirts.html">T-Shirts</a></div>  
+                    <div class="subcategory-item"><a href="troouser.html">Trousers</a></div>  
+                    <div class="subcategory-item"><a href="jackets.html">Jackets</a></div>  
+                </div>  
+            </div>  
+
+            <!-- Women's Clothing -->  
+            <div class="category-card">  
+                <a href="Women.html" style="display: block; color: inherit; text-decoration: none;">  
+                    <img src="images folder/dresses/dr10.jpg" class="category-image" alt="Women's Clothing">  
+                    <h2 onclick="toggleSubcategories(this)">Women's Clothing ▼</h2>  
+                </a>  
+                <div class="subcategories">  
+                    <div class="subcategory-item"><a href="dresses.html">Dresses</a></div>  
+                    <div class="subcategory-item"><a href="tops.html">Tops</a></div>  
+                    <div class="subcategory-item"><a href="skirts.html">Skirts</a></div>  
+                </div>  
+            </div>  
+
+            <!-- Accessories -->  
+            <div class="category-card">  
+                <a href="accessories.html" style="display: block; color: inherit; text-decoration: none;">  
+                    <img src="images folder/watches/wtc1.jpg" class="category-image" alt="Accessories">  
+                    <h2 onclick="toggleSubcategories(this)">Accessories ▼</h2>  
+                </a>  
+                <div class="subcategories">  
+                    <div class="subcategory-item"><a href="bags.html">Bags</a></div>  
+                    <div class="subcategory-item"><a href="watches.html">Watches</a></div>  
+                    <div class="subcategory-item"><a href="hats.html">Hats</a></div>  
+                </div>  
+            </div>  
+
+            <!-- Footwear -->  
+            <div class="category-card">  
+                <a href="footwear.html" style="display: block; color: inherit; text-decoration: none;">  
+                    <img src="images folder/boots/bt1.jpg" class="category-image" alt="Footwear">  
+                    <h2 onclick="toggleSubcategories(this)">Footwear ▼</h2>  
+                </a>  
+                <div class="subcategories">  
+                    <div class="subcategory-item"><a href="sneakers.html">Sneakers</a></div>  
+                    <div class="subcategory-item"><a href="boots.html">Boots</a></div>  
+                    <div class="subcategory-item"><a href="sandals.html">Sandals</a></div>  
+                </div>  
+            </div>  
+        </div>  
+    </main>  
+
+    <script>  
+        // Toggle subcategories  
+        function toggleSubcategories(element) {  
+            const subcategories = element.nextElementSibling;  
+            subcategories.classList.toggle('active');  
+        }  
+
+        // Cart functionality  
+        let cartCount = 0;  
+        const cartCounter = document.querySelector('.cart-counter');  
+
+        // Add to cart function  
+        function addToCart(item) {  
+            cartCount++;  
+            cartCounter.textContent = cartCount;  
+        }  
+
+        // Initialize event listeners for subcategory items  
+        document.querySelectorAll('.subcategory-item').forEach(item => {  
+            item.addEventListener('click', () => {  
+                addToCart(item.textContent);  
+            });  
+        });  
+    </script>  
+</body>  
+</html>  
