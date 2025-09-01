@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fashion Wardrobe - Premium Sneakers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+        }
+
+        header {
+            background-color: #000;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: baseline;
+        }
+
+        .brand-name {
+            color: #fff;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+        }
+
+        .sneakers-title {
+            color: #fff;
+            font-size: 2.2rem;
+            font-weight: 700;
+            overflow: hidden;
+            line-height: 1;
+        }
+
+        .sneakers-title span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(100%);
+            animation: letterSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes letterSlide {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #ff4d4d;
+        }
+
+        .sneaker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-flow: dense;
+            gap: 2rem;
+            padding: 8rem 5% 3rem;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .sneaker-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .sneaker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .image-container {
+            position: relative;
+            padding-top: 100%;
+            background: #000;
+        }
+
+        .sneaker-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        .sneaker-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .sneaker-name {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .sneaker-price {
+            color: #ff4d4d;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .buy-button {
+            background-color: #000;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 1.2rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .buy-button:hover {
+            background-color: #ff4d4d;
+            transform: scale(1.05);
+        }
+
+        .hover-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sneaker-card:hover .hover-overlay {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .sneaker-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+                padding: 6rem 5% 2rem;
+            }
+            
+            header {
+                padding: 1rem 5%;
+            }
+            
+            .sneakers-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <h1 class="sneakers-title" id="animatedTitle"></h1>
+            <span class="brand-name">by The Fashion Wardrobe</span>
+        </div>
+        <nav>
+            <a href="#new">New</a>
+            <a href="#collections">Collections</a>
+          
+        </nav>
+    </header>
+
+    <main>
+        <div class="sneaker-grid" id="sneakerContainer"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 The Fashion Wardrobe. Crafted with precision.</p>
+    </footer>
+
+    <script>
+        // Title animation
+        const animateTitle = () => {
+            const title = "SNEAKERS";
+            const animatedTitle = document.getElementById('animatedTitle');
+            
+            title.split('').forEach((char, index) => {
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.style.animationDelay = `${index * 0.07}s`;
+                animatedTitle.appendChild(span);
+            });
+
+        }
+        /*   
+        Nike Air Force 1
+Adi
+        */
+
+        // Sneakers data
+        const sneakers = [
+            {
+                name: "Air Max 270",
+                price: "KSH 22,500",
+                image: "images folder/sneakers/sn1.jpg"
+            },
+            {
+                name: "Nike Air Force 1",
+                price: "KSH 22,500",
+                image: "images folder/sneakers/sn2.jpg"
+            },
+            {
+                name: "Adidas Stan Smith",
+                price: "KSH 18,750",
+                image: "images folder/sneakers/sn3.jpg"
+            },
+            {
+                name: "Converse Chuck Taylor All Star",
+                price: "KSH 15,000",
+                image: "images folder/sneakers/sn4.jpg"
+            },
+            {
+                name: "Adidas Superstar",
+                price: "KSH 19,500",
+                image: "images folder/sneakers/sn5.jpg"
+            },
+            {
+                name: "Vans Old Skool",
+                price: "KSH 16,500",
+                image: "images folder/sneakers/sn6.jpg"
+            },
+            {
+                name: "Reebok Classic Leather",
+                price: "KSH 17,250",
+                image: "images folder/sneakers/sn7.jpg"
+            },
+            {
+                name: "New Balance 574",
+                price: "KSH 21,000",
+                image: "images folder/sneakers/sn8.jpg"
+            },
+            {
+                name: "Vans Authentic",
+                price: "KSH 15,750",
+                image: "images folder/sneakers/sn9.jpg"
+            },
+            {
+                name: "Puma Suede Classic",
+                price: "KSH 18,000",
+                image: "images folder/sneakers/sn10.jpg"
+            },
+            {
+                name: "Adidas Ultraboost",
+                price: "KSH 24,750",
+                image: "images folder/sneakers/sn11.jpg"
+            },
+            {
+                name: "New Balance 990",
+                price: "KSH 23,250",
+                image: "images folder/sneakers/sn12.jpg"
+            },
+            {
+                name: "Adidas Gazelle",
+                price: "KSH 19,500",
+                image: "images folder/sneakers/sn13.jpg"
+            },
+            {
+                name: "Adidas NMD",
+                price: "KSH 21,750",
+                image: "images folder/sneakers/sn14.jpg"
+            },
+            {
+                name: "Balenciaga Triple S",
+                price: "KSH 195,000",
+                image: "images folder/sneakers/sn15.jpg"
+            },
+            {
+                name: "Veja V-10",
+                price: "KSH 20,250",
+                image: "images folder/sneakers/sn16.jpg"
+            },
+            {
+                name: "Mizuno Wave Rider",
+                price: "KSH 19,500",
+                image: "images folder/sneakers/sn17.jpg"
+            },
+        ];
+/*  Balenciaga Triple S
+Adidas NMD
+Common Projects Achilles Low
+Veja V-10
+Mizuno Wave Rider*/
+        
+
+        // Generate sneaker cards
+        const generateCards = () => {
+            const container = document.getElementById('sneakerContainer');
+            
+            sneakers.forEach(sneaker => {
+                const card = document.createElement('div');
+                card.className = 'sneaker-card';
+                card.innerHTML = `
+                    <div class="image-container">
+                        <img src="${sneaker.image}" alt="${sneaker.name}" class="sneaker-image">
+                        <div class="hover-overlay">
+                            <button class="buy-button">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="sneaker-info">
+                        <h3 class="sneaker-name">${sneaker.name}</h3>
+                        <p class="sneaker-price">${sneaker.price}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            animateTitle();
+            generateCards();
+        });
+    </script>
+</body>
+</html>

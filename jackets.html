@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fashion Wardrobe - Premium Jackets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+        }
+
+        header {
+            background-color: #000;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: baseline;
+        }
+
+        .brand-name {
+            color: #fff;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+        }
+
+        .jackets-title {
+            color: #fff;
+            font-size: 2.2rem;
+            font-weight: 700;
+            overflow: hidden;
+            line-height: 1;
+        }
+
+        .jackets-title span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(100%);
+            animation: letterSlide 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #ff4d4d;
+        }
+
+        .sneaker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-flow: dense;
+            gap: 2rem;
+            padding: 8rem 5% 3rem;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .sneaker-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .sneaker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .image-container {
+            position: relative;
+            padding-top: 100%;
+            background: #000;
+        }
+
+        .sneaker-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        .sneaker-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .sneaker-name {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .sneaker-price {
+            color: #ff4d4d;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .buy-button {
+            background-color: #000;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 1.2rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .buy-button:hover {
+            background-color: #ff4d4d;
+            transform: scale(1.05);
+        }
+
+        .hover-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sneaker-card:hover .hover-overlay {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .sneaker-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+                padding: 6rem 5% 2rem;
+            }
+            
+            header {
+                padding: 1rem 5%;
+            }
+            
+            .jackets-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <h1 class="jackets-title" id="animatedTitle"></h1>
+            <span class="brand-name">by The Fashion Wardrobe</span>
+        </div>
+        <nav>
+            <a href="#new">New</a>
+            <a href="#collections">Collections</a>
+            
+        </nav>
+    </header>
+
+    <main>
+        <div class="sneaker-grid" id="sneakerContainer"></div>
+    </main>
+
+    <footer>
+       
+    </footer>
+
+    <script>
+        const animateTitle = () => {
+            const title = "JACKETS";
+            const animatedTitle = document.getElementById('animatedTitle');
+            title.split('').forEach((char, index) => {
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.style.animationDelay = `${index * 0.1}s`;
+                animatedTitle.appendChild(span);
+            });
+        }
+
+        const jackets = [
+    { name: "Leather Jacket", price: "KSH 15,600", image: "images folder/jackets/jk1.jpg" },
+    { name: "Denim Jacket", price: "KSH 10,400", image: "images folder/jackets/jk2.jpg" },
+    { name: "Puffer Jacket", price: "KSH 19,500", image: "images folder/jackets/jk3.jpg" },
+    { name: "Blazer", price: "KSH 13,000", image: "images folder/jackets/jk4.jpg" },
+    { name: "Windbreaker", price: "KSH 9,100", image: "images folder/jackets/jk5.jpg" },
+    { name: "Leather Jacket", price: "KSH 15,600", image: "images folder/jackets/jk1.jpg" },
+    { name: "Denim Jacket", price: "KSH 10,400", image: "images folder/jackets/jk2.jpg" },
+    { name: "Puffer Jacket", price: "KSH 19,500", image: "images folder/jackets/jk3.jpg" },
+    { name: "Blazer", price: "KSH 13,000", image: "images folder/jackets/jk4.jpg" },
+    { name: "Windbreaker", price: "KSH 9,100", image: "images folder/jackets/jk5.jpg" }
+];
+
+    
+
+        const generateCards = () => {
+            const container = document.getElementById('sneakerContainer');
+            jackets.forEach(jacket => {
+                const card = document.createElement('div');
+                card.className = 'sneaker-card';
+                card.innerHTML = `
+                    <div class="image-container">
+                        <img src="${jacket.image}" alt="${jacket.name}" class="sneaker-image">
+                        <div class="hover-overlay">
+                            <button class="buy-button">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="sneaker-info">
+                        <h3 class="sneaker-name">${jacket.name}</h3>
+                        <p class="sneaker-price">${jacket.price}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            animateTitle();
+            generateCards();
+        });
+    </script>
+</body>
+</html>

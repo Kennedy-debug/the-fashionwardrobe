@@ -1,0 +1,1438 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>The Fashion Wardrobe - Futuristic Shop</title>  
+    <style>  
+        :root {  
+            --primary: #181818;  
+            --secondary: #ff6b6b;  
+            --accent: #4fd1c5;  
+            --dark: #2d3748;  
+            --light: #f8fafc;  
+        }  
+
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+            font-family: 'Segoe UI', sans-serif;  
+        } 
+        body.light-mode {
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    color: #181818;
+}
+body.light-mode header {
+    background: rgba(255,255,255,0.85);
+    color: #181818;
+}
+body.light-mode .logo {
+    -webkit-text-fill-color: #181818;
+}
+body.light-mode .category-card,
+body.light-mode .glass-overlay,
+body.light-mode .modal {
+    background: rgba(255,255,255,0.6);
+    color: #181818;
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.08);
+    border: 1px solid #e2e8f0;
+}
+body.light-mode .nav-links a {
+    color: #181818;
+}
+body.light-mode .nav-links a:hover {
+    color: var(--accent);
+}
+body.light-mode .hero {
+    color: #181818;
+}
+body.light-mode .search-bar input {
+    background: #fff;
+    color: #181818;
+    border: 1px solid #bbb;
+}
+body.light-mode .search-bar button {
+    background: var(--accent);
+    color: #fff;
+}
+body.light-mode .carousel-controls button {
+    background: rgba(0,0,0,0.1);
+    color: #181818;
+} 
+body, body.light-mode {
+    transition: background 0.5s, color 0.5s;
+}
+
+        body {  
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);  
+            color: var(--light);  
+        }  
+
+        header {  
+            padding: 1rem 5%;  
+            background: rgba(0, 0, 0, 0.8);  
+            backdrop-filter: blur(10px);  
+            position: fixed;  
+            width: 100%;  
+            top: 0;  
+            z-index: 1000;  
+            display: flex;  
+            justify-content: space-between;  
+            align-items: center;  
+        }  
+
+        .logo {  
+            font-size: 2rem;  
+            font-weight: bold;  
+            background: linear-gradient(45deg, var(--primary), var(--accent));  
+            -webkit-background-clip: text;  
+            -webkit-text-fill-color: transparent;  
+        }  
+
+        .nav-links {  
+            display: flex;  
+            gap: 2rem;  
+        }  
+
+        .nav-links a {  
+            color: var(--light);  
+            text-decoration: none;  
+            transition: color 0.3s;  
+        }  
+
+        .nav-links a:hover {  
+            color: var(--primary);  
+        }  
+
+        .main-content {  
+            margin-top: 100px;  
+            padding: 2rem 5%;  
+        }  
+
+        .categories-grid {  
+            display: grid;  
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  
+            gap: 2rem;  
+            padding: 2rem 0;  
+        }  
+/* Glassmorphism for cards */
+.category-card {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 1.5rem;
+    transition: transform 0.3s cubic-bezier(.4,2,.6,1), box-shadow 0.3s;
+    cursor: pointer;
+}
+
+/* Glassmorphism for modal */
+.modal {
+    background: rgba(30, 30, 30, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.18);
+}
+
+.category-card:hover {
+    transform: translateY(-12px) scale(1.03) rotate(-1deg);
+    box-shadow: 0 16px 32px 0 #4fd1c588, 0 2px 8px #0002;
+    border: 1px solid #4fd1c5;
+}
+       
+
+        .category-image {  
+            width: 100%;  
+            height: 200px;  
+            object-fit: cover;  
+            border-radius: 10px;  
+            margin-bottom: 1rem;  
+        }  
+
+        .subcategories {  
+            max-height: 0;  
+            overflow: hidden;  
+            transition: max-height 0.3s ease-out;  
+        }  
+
+        .subcategories.active {  
+            max-height: 500px;  
+        }  
+
+        .subcategory-item {  
+            padding: 0.5rem;  
+            margin: 0.3rem 0;  
+            background: rgba(205, 20, 20, 0.2); /* More visible */  
+            border-radius: 5px;  
+            transition: background 0.3s;  
+        }  
+
+        .subcategory-item:hover {  
+            background: rgba(233, 226, 226, 0.418); /* Fixed syntax error */  
+        }  
+
+        footer {  
+            background: rgba(0, 0, 0, 0.8);  
+            padding: 2rem 5%;  
+            text-align: center;  
+            margin-top: 3rem;  
+        }  
+
+        .cart-counter {  
+            background: var(--primary);  
+            padding: 0.2rem 0.5rem;  
+            border-radius: 50%;  
+        }  
+.hero {
+    background: linear-gradient(270deg, #ff6b6b, #4fd1c5, #181818, #ff6b6b);
+    background-size: 800% 800%;
+    animation: gradientMove 16s ease infinite;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    font-size: 2rem;
+    padding: 0 1rem;
+    position: relative;
+    overflow: hidden;
+}
+@keyframes gradientMove {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        .su {
+            width: 50%;
+            float: right; /* or use flexbox/grid if preferred */
+            height: auto; /* adjust as needed */
+          }
+          
+          /* Keep your existing styles for .search-bar input and button unchanged */
+
+        .hero p {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .hero button {
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            background-color: #ff4d4d;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+.hero button:hover {
+    background-color: #e60000;
+    transform: scale(1.08);
+    box-shadow: 0 0 16px 2px #ff6b6b88, 0 2px 8px #0002;
+    transition: all 0.3s cubic-bezier(.4,2,.6,1);
+}
+   
+          
+          /* Keep your existing styles for .search-bar input and button unchanged */
+
+        .search-bar {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .search-bar input {
+            margin-top: 2rem;
+            width: 40%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+   .search-suggestions li {
+    margin: 0.3rem 0.5rem;
+    padding: 0.8rem 1.2rem;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.18);
+    box-shadow: 0 4px 16px 0 rgba(79,209,197,0.08), 0 1.5px 6px #0001;
+    color: #181818;
+    font-size: 1.08rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 
+        background 0.25s cubic-bezier(.4,2,.6,1),
+        box-shadow 0.25s,
+        transform 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.search-suggestions li::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: -40px;
+    top: 0;
+    width: 40px;
+    height: 100%;
+    background: linear-gradient(120deg, #4fd1c5 0%, #ff6b6b 100%);
+    opacity: 0.13;
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+.search-suggestions li:hover {
+    background: rgba(79,209,197,0.18);
+    color: #fff;
+    box-shadow: 0 8px 32px 0 #4fd1c588, 0 2px 8px #0002;
+    transform: scale(1.04) translateX(4px);
+}
+
+        .search-bar button {
+            
+            margin-left: -3rem;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            background-color: #ff4d4d;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .search-bar button:hover {
+    background-color: #4fd1c5;
+    color: #181818;
+    box-shadow: 0 0 12px 2px #4fd1c588;
+    transform: scale(1.06);
+}
+.hero button,
+.search-bar button,
+.buy-button,
+.cart-button {
+    box-shadow: 6px 6px 16px #18181844, -6px -6px 16px #ffffff22;
+    border: none;
+    outline: none;
+}
+
+.hero button:active,
+.search-bar button:active,
+.buy-button:active,
+.cart-button:active {
+    box-shadow: inset 2px 2px 8px #18181844, inset -2px -2px 8px #ffffff22;
+}
+.top-section-flex {
+    display: flex;
+    width: 100vw;
+    min-height: 60vh;
+    margin: 120px 0 0 0;
+    gap: 0;
+    align-items: stretch;
+    justify-content: stretch;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    max-width: none;
+    box-sizing: border-box;
+}
+.futuristic-carousel,
+.hero {
+    flex: 1 1 0;
+    min-width: 0;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    height: 60vh;
+    min-height: 60vh;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 #4fd1c588, 0 2px 8px #0002;
+    overflow: hidden;
+}
+.futuristic-carousel {
+    background: linear-gradient(120deg, #181818 60%, #4fd1c5 100%);
+    min-height: 60vh;
+    height: 60vh;
+}
+/* Hero Section - Corrected */
+.hero {
+    background: linear-gradient(270deg, #ff6b6b, #4fd1c5, #181818, #ff6b6b);
+    background-size: 800% 800%;
+    animation: gradientMove 16s ease infinite;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+.glass-overlay {
+    background: rgba(255,255,255,0.12);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 1.5rem 2rem; /* Reduced padding */
+    width: 90%;
+    max-width: 600px; /* Slightly narrower */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.0rem; /* Slightly smaller */
+    font-weight: bold;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    margin-bottom: 0.5rem; /* Reduced spacing */
+    line-height: 1.2;
+}
+
+.hero p {
+    margin: 0.5rem 0 1.5rem; /* Reduced spacing */
+    font-size: 1.1rem;
+    max-width: 100%;
+    line-height: 1.4;
+}
+
+.search-bar {
+    margin: 0.5rem 0; /* Reduced spacing */
+    width: 100%;
+    position: relative;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    font-size: 0.9rem;
+    background: rgba(255,255,255,0.1);
+}
+
+.hero button {
+    margin-top: 1.5rem; /* Reduced spacing */
+    padding: 0.7rem 2rem;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .glass-overlay {
+        padding: 1rem;
+    }
+    .hero h1 {
+        font-size: 2rem;
+        margin-bottom: 0.3rem;
+    }
+    .hero p {
+        font-size: 1rem;
+        margin: 0.3rem 0 1rem;
+    }
+}
+
+.search-bar {
+    margin-top: 1.5rem;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    display: flex;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 1rem;
+    padding-right: 120px;
+}
+
+.search-bar button {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 20px;
+    background-color: #ff4d4d;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.hero button {
+    margin-top: 2rem;
+    padding: 0.8rem 2.5rem;
+    border: none;
+    border-radius: 25px;
+    background-color: #ff4d4d;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+/* Carousel Section - Corrected */
+.futuristic-carousel {
+    position: relative;
+    background: linear-gradient(120deg, #181818 60%, #4fd1c5 100%);
+    min-height: 60vh;
+    height: 60vh;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+
+.carousel-track {
+    display: flex;
+    flex: 1 1 0;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(.4,2,.6,1);
+    will-change: transform;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%; /* Fill parent height */
+    object-fit: cover;
+    opacity: 0.7;
+    filter: blur(1px) grayscale(20%);
+    transition: opacity 0.5s, filter 0.5s;
+    border-radius: 24px;
+    box-shadow: 0 4px 24px #4fd1c5aa;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    filter: blur(0) grayscale(0%);
+    box-shadow: 0 8px 32px #ff6b6b88, 0 2px 8px #4fd1c588;
+    z-index: 2;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(120deg, #4fd1c5 0%, #ff6b6b 100%);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 2rem;
+    cursor: pointer;
+    box-shadow: 0 0 24px #4fd1c588;
+    transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+    z-index: 10;
+    opacity: 0.85;
+}
+.carousel-btn:hover {
+    background: linear-gradient(120deg, #ff6b6b 0%, #4fd1c5 100%);
+    box-shadow: 0 0 32px #ff6b6b88;
+    transform: scale(1.12);
+    opacity: 1;
+}
+.carousel-btn.prev { left: 16px; }
+.carousel-btn.next { right: 16px; }
+
+.carousel-dots {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.7rem;
+    z-index: 10;
+}
+.carousel-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff4;
+    border: 2px solid #4fd1c5;
+    transition: background 0.3s, border 0.3s, transform 0.2s;
+    cursor: pointer;
+}
+.carousel-dot.active {
+    background: #4fd1c5;
+    border: 2px solid #ff6b6b;
+    transform: scale(1.2);
+    box-shadow: 0 0 8px #ff6b6b88;
+}
+.glass-overlay {
+    background: rgba(255,255,255,0.12);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 2rem;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+} 
+
+.parallax-section {
+    position: relative;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 3rem;
+}
+     
+
+        @media (max-width: 768px) {  
+            .nav-links {  
+                display: none;  /* Adjust this based on your responsive design needs */  
+            }  
+            @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Pacifico&display=swap');
+
+        }  
+        .section-title-3d {
+    font-size: 2.5rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+    text-shadow: 0 8px 32px #4fd1c5, 0 2px 8px #ff6b6b;
+    perspective: 400px;
+    transform: rotateY(-8deg) scale(1.08);
+    animation: popIn 1.2s cubic-bezier(.4,2,.6,1);
+}
+@keyframes popIn {
+    0% { opacity: 0; transform: translateY(60px) scale(0.9) rotateY(-20deg);}
+    100% { opacity: 1; transform: rotateY(-8deg) scale(1.08);}
+}
+.featured-products-section {
+    background: linear-gradient(120deg, #181818 60%, #4fd1c5 100%);
+    padding: 4rem 0 6rem 0;
+    margin-top: 3rem;
+}
+.featured-products-grid {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.featured-card-3d {
+    background: rgba(255,255,255,0.13);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 #4fd1c588, 0 2px 8px #0002;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 2rem 1.5rem 1.5rem 1.5rem;
+    width: 300px;
+    text-align: center;
+    color: #fff;
+    transform: perspective(600px) rotateY(-6deg) scale(0.98);
+    transition: transform 0.5s cubic-bezier(.4,2,.6,1), box-shadow 0.5s;
+    opacity: 0;
+    animation: fadeInUp 1.2s forwards;
+}
+.featured-card-3d img {
+    width: 100%;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 24px #4fd1c5aa;
+}
+.featured-card-3d:hover {
+    transform: perspective(600px) rotateY(0deg) scale(1.04);
+    box-shadow: 0 16px 48px 0 #ff6b6b88, 0 2px 8px #4fd1c588;
+}
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(60px) scale(0.9) rotateY(-20deg);}
+    100% { opacity: 1; transform: perspective(600px) rotateY(-6deg) scale(0.98);}
+}
+/* Testimonials Section */
+.testimonials-section {
+    background: linear-gradient(120deg, #4fd1c5 0%, #181818 100%);
+    padding: 4rem 0 6rem 0;
+}
+.testimonials-grid {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.testimonial-card-3d {
+    background: rgba(255,255,255,0.13);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 #4fd1c588, 0 2px 8px #0002;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 2rem 1.5rem;
+    width: 320px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-style: italic;
+    transform: perspective(600px) rotateY(-6deg) scale(0.98);
+    transition: transform 0.5s cubic-bezier(.4,2,.6,1), box-shadow 0.5s;
+    opacity: 0;
+    animation: fadeInUp 1.2s forwards;
+}
+.testimonial-card-3d span {
+    display: block;
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-style: normal;
+    color: #4fd1c5;
+    font-weight: bold;
+}
+.testimonial-card-3d:hover {
+    transform: perspective(600px) rotateY(0deg) scale(1.04);
+    box-shadow: 0 16px 48px 0 #ff6b6b88, 0 2px 8px #4fd1c588;
+}
+/* === Animated Style Card Effects for Trending Now === */
+.animated-style-card {
+    transition:
+        transform 1s cubic-bezier(.4,2,.6,1),
+        filter 1s cubic-bezier(.4,2,.6,1),
+        box-shadow 1s cubic-bezier(.4,2,.6,1),
+        opacity 1s cubic-bezier(.4,2,.6,1);
+    will-change: transform, filter, box-shadow, opacity;
+    z-index: 2;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 1. Page Turn / Paper Roll */
+.animated-style-card.page-turn.in { animation: pageTurnIn 1s forwards; }
+.animated-style-card.page-turn.out { animation: pageTurnOut 1s forwards; }
+@keyframes pageTurnIn {
+    from { transform: perspective(800px) rotateY(-90deg) scale(0.9); opacity: 0; }
+    to   { transform: perspective(800px) rotateY(0deg) scale(1); opacity: 1; }
+}
+@keyframes pageTurnOut {
+    from { transform: perspective(800px) rotateY(0deg) scale(1); opacity: 1; }
+    to   { transform: perspective(800px) rotateY(90deg) scale(0.9); opacity: 0; }
+}
+
+/* 2. Flip & Rotate */
+.animated-style-card.flip-rotate.in { animation: flipRotateIn 1s forwards; }
+.animated-style-card.flip-rotate.out { animation: flipRotateOut 1s forwards; }
+@keyframes flipRotateIn {
+    from { transform: rotateY(90deg) scale(0.9); opacity: 0; }
+    to   { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+@keyframes flipRotateOut {
+    from { transform: rotateY(0deg) scale(1); opacity: 1; }
+    to   { transform: rotateY(-90deg) scale(0.9); opacity: 0; }
+}
+
+/* 3. Zoom & Blur */
+.animated-style-card.zoom-blur.in { animation: zoomBlurIn 1s forwards; }
+.animated-style-card.zoom-blur.out { animation: zoomBlurOut 1s forwards; }
+@keyframes zoomBlurIn {
+    from { transform: scale(1.3); filter: blur(8px); opacity: 0; }
+    to   { transform: scale(1); filter: blur(0); opacity: 1; }
+}
+@keyframes zoomBlurOut {
+    from { transform: scale(1); filter: blur(0); opacity: 1; }
+    to   { transform: scale(0.7); filter: blur(8px); opacity: 0; }
+}
+
+/* 4. Slice & Reveal */
+.animated-style-card.slice-reveal.in { animation: sliceRevealIn 1s forwards; }
+.animated-style-card.slice-reveal.out { animation: sliceRevealOut 1s forwards; }
+@keyframes sliceRevealIn {
+    from { clip-path: inset(0 100% 0 0); opacity: 0; }
+    to   { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+@keyframes sliceRevealOut {
+    from { clip-path: inset(0 0 0 0); opacity: 1; }
+    to   { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+
+/* 5. Wavy/Wobble */
+.animated-style-card.wavy.in { animation: wavyIn 1s forwards, wavyWobble 5s 1s infinite alternate; }
+.animated-style-card.wavy.out { animation: wavyOut 1s forwards; }
+@keyframes wavyIn {
+    from { opacity: 0; transform: scale(0.9) rotateZ(-8deg); }
+    to   { opacity: 1; transform: scale(1) rotateZ(0deg); }
+}
+@keyframes wavyOut {
+    from { opacity: 1; transform: scale(1) rotateZ(0deg);}
+    to   { opacity: 0; transform: scale(0.9) rotateZ(8deg);}
+}
+@keyframes wavyWobble {
+    0% { transform: scale(1) rotateZ(0deg); }
+    20% { transform: scale(1.04) rotateZ(-2deg);}
+    40% { transform: scale(0.98) rotateZ(2deg);}
+    60% { transform: scale(1.02) rotateZ(-1deg);}
+    80% { transform: scale(1) rotateZ(1deg);}
+    100% { transform: scale(1) rotateZ(0deg);}
+}
+
+/* 6. Pulse/Breathing */
+.animated-style-card.pulse.in { animation: pulseIn 1s forwards, pulseBreath 5s 1s infinite alternate; }
+.animated-style-card.pulse.out { animation: pulseOut 1s forwards; }
+@keyframes pulseIn {
+    from { opacity: 0; transform: scale(0.8);}
+    to   { opacity: 1; transform: scale(1);}
+}
+@keyframes pulseOut {
+    from { opacity: 1; transform: scale(1);}
+    to   { opacity: 0; transform: scale(1.2);}
+}
+@keyframes pulseBreath {
+    0% { transform: scale(1);}
+    50% { transform: scale(1.06);}
+    100% { transform: scale(1);}
+}
+
+
+    </style>  
+</head>  
+<body>  
+    <header>  
+        <div class="logo">THE FASHION WARDROBE</div>  
+        <nav class="nav-links">  
+            <a href="">Home</a>  
+            <a href="">Categories</a>  
+            <a href="">About</a>  
+            <a href="">Contact</a>  
+            <a href="">Cart (<span class="cart-counter">0</span>)</a>  
+        </nav>  
+        <!-- Add this inside your <header> tag, e.g. after .logo or at the end -->
+<button id="theme-toggle" title="Toggle dark/light mode" style="margin-left:2rem; font-size:1.5rem; background:none; border:none; cursor:pointer; color:var(--light);">
+    🌙
+</button>
+    </header>  
+   <div class="subheader">
+  <div class="top-section-flex">
+    <div class="carousel futuristic-carousel">
+        <div class="carousel-track">
+            <img src="images folder/jackets/jk1 (11).jpg" alt="Product 1" class="carousel-slide active">
+            <img src="images folder/dresses/dr6.jpg" alt="Product 2" class="carousel-slide">
+            <img src="images folder/bags/bg1.jpg" alt="Product 3" class="carousel-slide">
+             <img src="images folder/hats/ht10.jpg" alt="Product 4" class="carousel-slide active">
+            <img src="images folder/sneakers/sn12.jpg" alt="Product 5" class="carousel-slide">
+            <img src="images folder/watches/wtc1.jpg" alt="Product 6" class="carousel-slide">
+             <img src="images folder/boots/bt13.jpg" alt="Product 7" class="carousel-slide active">
+            <img src="images folder/sandals/sdl11.jpg" alt="Product 8" class="carousel-slide">
+            <img src="images folder/skirts/skt15.jpg" alt="Product 9" class="carousel-slide">
+        </div>
+        <button class="carousel-btn prev" aria-label="Previous">&#10094;</button>
+        <button class="carousel-btn next" aria-label="Next">&#10095;</button>
+        <div class="carousel-dots"></div>
+    </div>
+    <div class="hero">
+        <div class="glass-overlay">
+            <h2 id="greeting" style="font-size:1.5rem; font-weight:400; margin-bottom:1rem;"></h2>
+            <h1>Discover Premium Latest Outfit</h1>
+            <p>Find the perfect outfit for any occasion</p>
+            <button>Shop Now</button>
+            <div class="search-bar" style="margin-top: 1rem;">
+                <input type="text" placeholder="Search for dresses...">
+                <ul id="search-suggestions" class="search-suggestions"></ul>
+                <button>Search</button>
+            </div>
+        </div>
+    </div>
+</div>
+    
+
+    <main class="main-content">  
+        <h1>Explore Our Collections</h1>  
+
+        <div class="categories-grid"> 
+          
+            <!-- Men's Clothing -->  
+            <div class="category-card ">  
+                
+                <a href="men.html" style="display: block; color: inherit; text-decoration: none;">  
+                    <img src="images folder/trousers/tr1.jpg" class="category-image" alt="Men's Clothing">  
+                    <h2 onclick="toggleSubcategories(this)">Men's Clothing ▼</h2>  
+                </a>  
+                <div class="subcategories">  
+                    <div class="subcategory-item"><a href="tshirt.html">T-Shirts</a></div>  
+                    <div class="subcategory-item"><a href="troouser.html">Trousers</a></div>  
+                    <div class="subcategory-item"><a href="jackets.html">Jackets</a></div>  
+                </div>  
+            </div>  
+
+            <!-- Women's Clothing -->  
+            <div class="category-card reveal">  
+                <a href="Women.html" style="display: block; color: inherit; text-decoration: none;">  
+                    <img src="images folder/dresses/dr10.jpg" class="category-image" alt="Women's Clothing">  
+                    <h2 onclick="toggleSubcategories(this)">Women's Clothing ▼</h2>  
+                </a>  
+                <div class="subcategories">  
+                    <div class="subcategory-item"><a href="dresses.html">Dresses</a></div>  
+                    <div class="subcategory-item"><a href="tops.html">Tops</a></div>  
+                    <div class="subcategory-item"><a href="skirts.html">Skirts</a></div>  
+                </div>  
+            </div>  
+
+            <!-- Accessories -->  
+            <div class="category-card">  
+                <a href="accessories.html" style="display: block; color: inherit; text-decoration: none;">  
+                    <img src="images folder/watches/wtc1.jpg" class="category-image" alt="Accessories">  
+                    <h2 onclick="toggleSubcategories(this)">Accessories ▼</h2>  
+                </a>  
+                <div class="subcategories">  
+                    <div class="subcategory-item"><a href="bags.html">Bags</a></div>  
+                    <div class="subcategory-item"><a href="watches.html">Watches</a></div>  
+                    <div class="subcategory-item"><a href="hats.html">Hats</a></div>  
+                </div>  
+            </div>  
+
+            <!-- Footwear -->  
+            <div class="category-card">  
+                <a href="footwear.html" style="display: block; color: inherit; text-decoration: none;">  
+                    <img src="images folder/boots/bt1.jpg" class="category-image" alt="Footwear">  
+                    <h2 onclick="toggleSubcategories(this)">Footwear ▼</h2>  
+                </a>  
+                <div class="subcategories">  
+                    <div class="subcategory-item"><a href="sneakers.html">Sneakers</a></div>  
+                    <div class="subcategory-item"><a href="boots.html">Boots</a></div>  
+                    <div class="subcategory-item"><a href="sandals.html">Sandals</a></div>  
+                </div>  
+            </div>  
+        </div>  
+    </main>  
+    <!-- Featured Products Section -->
+<section class="featured-products-section">
+    <h2 class="section-title-3d">🔥 Trending Now</h2>
+    <div class="featured-products-grid">
+        <div class="featured-card-3d"><a href="jackets.html" >
+             <img src="images folder/jackets/jk1.jpg" alt="Featured 1"></a>
+            <h3>Smart Jacket</h3>
+            <p>AI-powered temperature control</p>
+        </div>
+        <div class="featured-card-3d"> <a href="dresses.html" >
+            <img src="images folder/dresses/dr10.jpg" alt="Featured 2"></a>
+            <h3>Holo Dress</h3>
+            <p>Change color with your mood</p>
+        </div>
+        <div class="featured-card-3d"><a href="sneakers.html">
+            <img src="images folder/sneakers/sn14.jpg" alt="Featured 3"></a>
+            <h3>Quantum Sneakers</h3>
+            <p>Energy return with every step</p>
+        </div>
+    </div>
+</section>
+<section class="testimonials-section">
+  <h2 class="section-title-3d">💬 What Our Customers Say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card-3d">
+      <p>"The most futuristic shopping experience ever!"</p>
+      <span>- Alex, Nairobi</span>
+    </div>
+    <div class="testimonial-card-3d">
+      <p>"I love the 3D cards and smooth animations."</p>
+      <span>- Maria, Mombasa</span>
+    </div>
+    <div class="testimonial-card-3d">
+      <p>"The parallax and glass effects are stunning!"</p>
+      <span>- John, Kisumu</span>
+    </div>
+  </div>
+</section>
+  
+
+    <!-- Example: Place before your main <script> -->
+<script>
+  window.userName = "kennedy thura"; // Replace with actual user name from backend
+</script>
+<script>
+  // ...your main JS code...
+</script>
+
+    <script>  
+        document.addEventListener('DOMContentLoaded', function() {
+    const track = document.querySelector('.carousel-track');
+    const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+    const prevBtn = document.querySelector('.carousel-btn.prev');
+    const nextBtn = document.querySelector('.carousel-btn.next');
+    const dotsContainer = document.querySelector('.carousel-dots');
+    let currentIndex = 0;
+    let autoPlayInterval;
+
+    // Create dots
+    slides.forEach((_, idx) => {
+        const dot = document.createElement('div');
+        dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+        dot.addEventListener('click', () => goToSlide(idx));
+        dotsContainer.appendChild(dot);
+    });
+    const dots = Array.from(document.querySelectorAll('.carousel-dot'));
+
+    function updateCarousel() {
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        slides.forEach((slide, idx) => {
+            slide.classList.toggle('active', idx === currentIndex);
+        });
+        dots.forEach((dot, idx) => {
+            dot.classList.toggle('active', idx === currentIndex);
+        });
+    }
+
+    function goToSlide(idx) {
+        currentIndex = idx;
+        updateCarousel();
+        resetAutoPlay();
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateCarousel();
+        resetAutoPlay();
+    }
+
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateCarousel();
+        resetAutoPlay();
+    }
+
+    function resetAutoPlay() {
+        clearInterval(autoPlayInterval);
+        autoPlayInterval = setInterval(nextSlide, 4000);
+    }
+
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    // Auto-play
+    autoPlayInterval = setInterval(nextSlide, 4000);
+
+    // Pause on hover
+    track.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+    track.addEventListener('mouseleave', resetAutoPlay);
+
+    updateCarousel();
+});
+        
+        // Toggle subcategories  
+        function toggleSubcategories(element) {  
+            const subcategories = element.nextElementSibling;  
+            subcategories.classList.toggle('active');  
+        }  
+
+        // Cart functionality  
+        let cartCount = 0;  
+        const cartCounter = document.querySelector('.cart-counter');  
+
+        // Add to cart function  
+        function addToCart(item) {  
+            cartCount++;  
+            cartCounter.textContent = cartCount;  
+        }  
+
+        // Initialize event listeners for subcategory items  
+        document.querySelectorAll('.subcategory-item').forEach(item => {  
+            item.addEventListener('click', () => {  
+                addToCart(item.textContent);  
+            });  
+        });  
+
+        // Quick View function
+        const quickViewButtons = document.querySelectorAll('.buy-button');
+        quickViewButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const image = button.getAttribute('data-image');
+                const name = button.getAttribute('data-name');
+                const price = button.getAttribute('data-price');
+                const modal = document.getElementById('myModal');
+                const modalImg = document.getElementById('img01');
+                const captionText = document.getElementById('caption');
+
+                // Set the modal image source and caption
+                modalImg.src = image;
+                captionText.innerHTML = name;
+
+                // Set the data attributes for cart and buy buttons
+                document.getElementById('modalCartButton').setAttribute('data-name', name);
+                document.getElementById('modalCartButton').setAttribute('data-price', price);
+                document.getElementById('modalBuyButton').setAttribute('data-price', price);
+
+                // Display the modal
+                modal.style.display = "block";
+            });
+        });
+
+        // Close modal function  
+        const closeModal = () => {  
+            const modal = document.getElementById('myModal');  
+            modal.style.display = "none";  
+        }  
+
+        // Event listeners for closing the modal  
+        const modal = document.getElementById('myModal');  
+        const closeButton = document.querySelector('.close');  
+
+        // Close modal when the user clicks on the close button  
+        closeButton.addEventListener('click', closeModal);  
+        
+        // Close modal when the user double clicks the image in the modal  
+        modal.addEventListener('dblclick', closeModal);  
+
+
+        // Event listeners for modal buttons  
+        document.getElementById('modalCartButton').addEventListener('click', () => {  
+            const dressName = document.getElementById('modalCartButton').getAttribute('data-name');  
+            const dressPrice = document.getElementById('modalCartButton').getAttribute('data-price');  
+            addToCart(dressName, dressPrice);  
+        });  
+
+        document.getElementById('modalBuyButton').addEventListener('click', () => {  
+            const dressPrice = document.getElementById('modalBuyButton').getAttribute('data-price');  
+            redirectToPayment(dressPrice);  
+        });  
+
+
+function changeSlide(n) {
+    const slides = document.querySelectorAll('.carousel-images img');
+    slideIndex = (slideIndex + n + slides.length) % slides.length;
+    showSlides();
+}
+// Dark/Light mode toggle
+const themeToggle = document.getElementById('theme-toggle');
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    // Change icon
+    themeToggle.textContent = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
+});
+function setGreeting() {
+    const greetingEl = document.getElementById('greeting');
+    const now = new Date();
+    const hour = now.getHours();
+    let greeting = "Welcome";
+    if (hour < 12) greeting = "Good Morning";
+    else if (hour < 18) greeting = "Good Afternoon";
+    else greeting = "Good Evening";
+    // If you have user info, add their name here
+    greetingEl.textContent = `${greeting}${window.userName ? ', ' + window.userName : '!'}`;
+}
+document.addEventListener('DOMContentLoaded', setGreeting);
+// Initialize the carousel
+
+// ...other code...
+
+const shopData = [
+    {
+        name: "Bags",
+        url: "bags.html",
+        items: ["Leather Tote", "Canvas Backpack", "Mini Crossbody", "Travel Duffel"]
+    },
+    {
+        name: "Watches",
+        url: "watches.html",
+        items: ["Rolex Submariner", "Casio G-Shock", "Apple Watch Series 8"]
+    },
+    {
+        name: "Hats",
+        url: "hats.html",
+        items: ["Fedora Hat", "Baseball Cap", "Bucket Hat"]
+    },
+    {
+        name: "Sneakers",
+        url: "sneakers.html",
+        items: ["Nike Air Max", "Adidas Superstar", "Puma RS-X"]
+    },
+    // ...add more categories/pages as needed
+];
+
+const searchInput = document.querySelector('.search-bar input');
+const suggestionsBox = document.getElementById('search-suggestions');
+
+searchInput.addEventListener('input', function() {
+    const query = this.value.toLowerCase();
+    suggestionsBox.innerHTML = '';
+    if (query.length === 0) {
+        suggestionsBox.style.display = 'none';
+        return;
+    }
+    let matches = [];
+
+    // Search categories/pages
+    shopData.forEach(page => {
+        if (page.name.toLowerCase().includes(query)) {
+            matches.push({ type: 'page', name: page.name, url: page.url });
+        }
+        // Search items/products within the page
+        page.items.forEach(item => {
+            if (item.toLowerCase().includes(query)) {
+                matches.push({ type: 'item', name: item, url: page.url });
+            }
+        });
+    });
+
+    if (matches.length === 0) {
+        suggestionsBox.style.display = 'none';
+        return;
+    }
+
+    matches.forEach(match => {
+        const li = document.createElement('li');
+        li.innerHTML = match.type === 'page'
+            ? `<span style="font-size:1.2em;">📁</span> Category: ${match.name}`
+            : `<span style="font-size:1.2em;">🛍️</span> ${match.name}`;
+        li.onclick = () => {
+            window.location.href = match.url;
+        };
+        suggestionsBox.appendChild(li);
+    });
+    suggestionsBox.style.display = 'block';
+});
+
+// Hide suggestions when clicking outside
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-bar')) {
+        suggestionsBox.style.display = 'none';
+    }
+});
+
+// --- Parallax code (leave as is, already correct) ---
+document.addEventListener('DOMContentLoaded', function() {
+    function typeWriterEffect(element, text, speed = 60, callback) {
+        element.textContent = '';
+        let i = 0;
+        function type() {
+            if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            } else if (callback) {
+                callback();
+            }
+        }
+        type();
+    }
+
+    const parallaxTitle = document.getElementById('parallax-title');
+    const parallaxDesc = document.getElementById('parallax-desc');
+    const titleVariants = [
+        { text: "Step Into the Future of Fashion", class: "" },
+        { text: "Experience Immersive Shopping", class: "style2" },
+        { text: "Next-Gen Interface Awaits", class: "style3" }
+    ];
+    const descVariants = [
+        "Experience immersive shopping with our next-gen interface.",
+        "Shop with futuristic style and ease.",
+        "Your wardrobe, reimagined for tomorrow."
+    ];
+
+    let currentVariant = 0;
+    let parallaxAnimated = false;
+
+    function animateParallaxTitle() {
+        if (!parallaxTitle) return;
+        parallaxTitle.className = '';
+        parallaxDesc.textContent = '';
+        parallaxTitle.style.opacity = 1;
+        parallaxDesc.style.opacity = 1;
+        const { text, class: styleClass } = titleVariants[currentVariant];
+        typeWriterEffect(parallaxTitle, text, 55, () => {
+            parallaxTitle.className = styleClass;
+            parallaxDesc.textContent = descVariants[currentVariant];
+            setTimeout(() => {
+                // Fade out
+                parallaxTitle.style.opacity = 0;
+                parallaxDesc.style.opacity = 0;
+                setTimeout(() => {
+                    // Next style
+                    currentVariant = (currentVariant + 1) % titleVariants.length;
+                    parallaxTitle.style.opacity = 1;
+                    parallaxDesc.style.opacity = 1;
+                    animateParallaxTitle();
+                }, 700);
+            }, 2200);
+        });
+    }
+
+    // Trigger animation when parallax section enters viewport
+    function handleParallaxScroll() {
+        if (parallaxAnimated) return;
+        const section = document.querySelector('.parallax-section');
+        if (!section) return;
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+            parallaxAnimated = true;
+            animateParallaxTitle();
+        }
+    }
+    window.addEventListener('scroll', handleParallaxScroll);
+    handleParallaxScroll();
+
+    // Optional: Restart animation on hover
+    if (parallaxTitle) {
+        parallaxTitle.addEventListener('mouseenter', () => {
+            parallaxAnimated = false;
+            currentVariant = 0;
+            animateParallaxTitle();
+        });
+    }
+});
+// Reveal 3D cards and testimonials on scroll
+document.addEventListener('scroll', function() {
+    document.querySelectorAll('.featured-card-3d, .testimonial-card-3d').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 60) {
+            card.style.opacity = 1;
+        }
+    });
+});
+// === Animated Style Cycling for All Trending Now Cards ===
+document.addEventListener('DOMContentLoaded', function() {
+    const styleClasses = [
+        'page-turn',
+        'flip-rotate',
+        'zoom-blur',
+        'slice-reveal',
+        'wavy',
+        'pulse'
+    ];
+    // Select the three cards in Trending Now
+    const animatedCards = Array.from(document.querySelectorAll('.featured-products-grid .featured-card-3d'));
+    // Add the animated class to each (if not already present)
+    animatedCards.forEach(card => card.classList.add('animated-style-card'));
+    let currentStyle = 0;
+
+    function showStyle(card, idx) {
+        styleClasses.forEach(cls => {
+            card.classList.remove(cls, 'in', 'out');
+        });
+        const style = styleClasses[(currentStyle + idx) % styleClasses.length];
+        card.classList.add(style, 'in');
+    }
+
+    function hideStyle(card, idx, callback) {
+        const style = styleClasses[(currentStyle + idx) % styleClasses.length];
+        card.classList.remove('in');
+        card.classList.add('out');
+        setTimeout(callback, 1000);
+    }
+
+    function cycleAllCards() {
+        animatedCards.forEach((card, idx) => showStyle(card, idx));
+        setTimeout(() => {
+            animatedCards.forEach((card, idx) => {
+                hideStyle(card, idx, () => {});
+            });
+            currentStyle = (currentStyle + 1) % styleClasses.length;
+            setTimeout(cycleAllCards, 1000); // Wait for out animation before next in
+        }, 5000); // 5 seconds per style
+    }
+
+    if(animatedCards.length) cycleAllCards();
+});
+// --- Animated Typing Testimonials with Typewriter Effect ---
+document.addEventListener('DOMContentLoaded', function() {
+    const testimonials = [
+        { name: "Peter Wahome", place: "Nairobi", text: "Your fashion store’s delivery is super fast, and the outfits always look stunning and stylish!" },
+        { name: "Amina Mwachiro", place: "Mombasa", text: "I love how beautiful and elegant the clothes are — they truly represent top quality and Class!" },
+        { name: "Sam Ochieng", place: "Kisumu", text: "Your shop's customer service is amazing, and the outfits look even better in person than online!" },
+        { name: "David Kipchumba", place: "Eldoret", text: "Fast delivery and the styles are so trendy — I always get compliments when I wear your outfits!" },
+        { name: "Mary Wambui", place: "Meru", text: "Your clothes are so vibrant and attractive, and you always deliver on time — well done!" },
+        { name: "James Njoroge", place: "Nakuru", text: "Impressed by how perfectly styled the clothing is — the quality and delivery are top-notch!" },
+        { name: "Comfort Musiega", place: "Kakamega", text: "The shop’s outfits are stylish, and delivery is prompt — I love the look of the clothes!" },
+        { name: "Ali Abdalla", place: "Malindi", text: "Your fashion pieces are stunning and trendy, and delivery is quick and reliable!" },
+        { name: "Joseph Gichuki", place: "Nyeri", text: "Excellent quality and style! I appreciate your quick delivery and friendly service." },
+        { name: "Hassan Abdullahi", place: "Garissa", text: "Your store offers the best outfits, and delivery is always on point — I’m a happy customer!" },
+        { name: "Mercy Wainaina", place: "Kirinyaga", text: "The styles are so fashionable and elegant, and I receive my orders very quickly — fantastic service!" },
+        { name: "Brian Kipngetich", place: "Uasin Gishu", text: "Your collection is diverse and stylish, and the delivery is always smooth and fast!" },
+        { name: "Catherine Njuguna", place: "Kiambu", text: "The quality of your clothes is superb, and the delivery team is very efficient and friendly!" },
+        { name: "Samuel Kiprono", place: "Bomet", text: "Always impressed by how fashionable and trendy your outfits are, plus quick delivery!" },
+        { name: "Selina Juma", place: "Taita Taveta", text: "Your shop’s clothes are beautiful and high quality, and the delivery service is reliable and punctual!" }
+    ];
+
+    const cards = Array.from(document.querySelectorAll('.testimonial-card-3d'));
+    let indices = [0, 1, 2]; // Start with first three testimonials
+
+    function typeText(element, text, speed = 22, callback) {
+        element.textContent = '';
+        let i = 0;
+        function type() {
+            if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            } else if (callback) {
+                callback();
+            }
+        }
+        type();
+    }
+
+    function showTestimonial(card, testimonial) {
+        card.style.opacity = 0;
+        setTimeout(() => {
+            const p = card.querySelector('p');
+            const span = card.querySelector('span');
+            p.textContent = '';
+            span.textContent = '';
+            typeText(p, `"${testimonial.text}"`, 18, () => {
+                typeText(span, `- ${testimonial.name}, ${testimonial.place}`, 18);
+            });
+            card.style.opacity = 1;
+        }, 350);
+    }
+
+    function cycleTestimonials() {
+        cards.forEach((card, idx) => {
+            showTestimonial(card, testimonials[indices[idx]]);
+        });
+        setTimeout(() => {
+            // Fade out
+            cards.forEach(card => card.style.opacity = 0);
+            setTimeout(() => {
+                // Next set of testimonials
+                indices = indices.map(i => (i + 1) % testimonials.length);
+                cycleTestimonials();
+            }, 400); // fade out duration
+        }, 5000); // 5 seconds visible
+    }
+
+    if (cards.length) {
+        // Set initial opacity to 0 for smooth fade-in
+        cards.forEach(card => card.style.opacity = 0);
+        setTimeout(cycleTestimonials, 500);
+    }
+});
+
+    </script>  
+</body>  
+</html>

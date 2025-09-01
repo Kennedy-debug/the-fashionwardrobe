@@ -1,0 +1,418 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>The Fashion Wardrobe - Premium Hats</title>  
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+        }
+
+        header {
+            background-color: #000;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: baseline;
+        }
+
+        .brand-name {
+            color: #fff;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+        }
+
+        .hats-title {
+            color: #fff;
+            font-size: 2.2rem;
+            font-weight: 700;
+            overflow: hidden;
+            line-height: 1;
+        }
+
+        .hats-title span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(100%);
+            animation: letterSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes letterSlide {  
+            to {  
+                opacity: 1;  
+                transform: translateY(0);  
+            }  
+        } 
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #ff4d4d;
+        }
+
+        .hat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-flow: dense;
+            gap: 2rem;
+            padding: 8rem 5% 3rem;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .hat-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .hat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .image-container {
+            position: relative;
+            padding-top: 100%;
+            background: #000;
+        }
+
+        .hat-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        .hat-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .hat-name {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .hat-price {
+            color: #ff4d4d;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .buy-button, .cart-button {
+            background-color: #000;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 1.2rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .buy-button:hover, .cart-button:hover {
+            background-color: #ff4d4d;
+            transform: scale(1.05);
+        }
+
+        .hover-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .hat-card:hover .hover-overlay {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hat-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+                padding: 6rem 5% 2rem;
+            }
+            
+            header {
+                padding: 1rem 5%;
+            }
+            
+            .hat-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Modal Styles */  
+        .modal {  
+            display: none; /* Hidden by default */  
+            position: fixed;  
+            z-index: 1000;  
+            left: 0;  
+            top: 0;  
+            width: 100%;  
+            height: 100%;  
+            overflow: auto; /* Enable scroll if needed */  
+            background-color: rgba(0,0,0,0.8); /* Black background with transparency */  
+        }  
+
+        .modal-content {  
+            margin: 15% auto; /* 15% from the top and centered */  
+            display: block;  
+            max-width: 90%;  
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);  
+            border: 2px solid #fff;  
+            position: relative;  
+        }  
+
+        .modal-buttons {  
+            display: flex;  
+            justify-content: space-between;  
+            padding: 20px;  
+            position: absolute;  
+            bottom: 0;  
+            width: 100%;  
+            box-sizing: border-box;  
+        }  
+
+        /* Close button */  
+        .close {  
+            color: #fff;  
+            float: right;  
+            font-size: 28px;  
+            font-weight: bold;  
+            cursor: pointer;  
+        }  
+
+        .close:hover,  
+        .close:focus {  
+            color: #ff4d4d;  
+            text-decoration: none;  
+            cursor: pointer;  
+        }  
+
+    </style>
+</head>  
+<body>  
+    <header>  
+        <div class="logo-container">  
+            <h1 class="hats-title" id="animatedTitle"></h1>  
+            <span class="brand-name">by The Fashion Wardrobe</span>  
+        </div>  
+        <nav>  
+            <a href="#new">New</a>  
+            <a href="#collections">Collections</a>  
+            <a href="#about">About</a>  
+        </nav>  
+    </header>  
+
+    <main>
+        <div class="hat-grid" id="hatContainer"></div>
+    </main>
+
+    <!-- Modal for Quick View -->  
+    <div id="myModal" class="modal">  
+        <span class="close">&times;</span>  
+        <img class="modal-content" id="img01">  
+        <div id="caption"></div>  
+        <div class="modal-buttons">  
+            <button class="cart-button" id="modalCartButton">Add to Cart</button>  
+            <button class="buy-button" id="modalBuyButton">Buy Now</button>  
+        </div>  
+    </div> 
+    <footer>
+       
+    </footer>
+
+    <script>
+        const animateTitle = () => {
+            const title = "HATS";
+            const animatedTitle = document.getElementById('animatedTitle');
+            title.split('').forEach((char, index) => {
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.style.animationDelay = `${index * 0.07}s`;
+                animatedTitle.appendChild(span);
+            });
+        }
+
+        const hats = [  
+            { name: "Classic Fedora", price: "KSH 3,500", image: "images folder/hats/ht1.jpg" },  
+            { name: "Panama Hat", price: "KSH 4,200", image: "images folder/hats/ht2.jpg" },  
+            { name: "Wide Brim Sun Hat", price: "KSH 2,800", image: "images folder/hats/ht3.jpg" },  
+            { name: "Bucket Hat", price: "KSH 1,500", image: "images folder/hats/ht4.jpg" },  
+            { name: "Baseball Cap", price: "KSH 1,200", image: "images folder/hats/ht5.jpg" },  
+            { name: "Beret", price: "KSH 2,000", image: "images folder/hats/ht6.jpg" },  
+            { name: "Cowboy Hat", price: "KSH 3,800", image: "images folder/hats/ht7.jpg" },  
+            { name: "Trilby Hat", price: "KSH 3,000", image: "images folder/hats/ht8.jpg" },  
+            { name: "Newsboy Cap", price: "KSH 2,500", image: "images folder/hats/ht9.jpg" },  
+            { name: "Snapback Cap", price: "KSH 1,800", image: "images folder/hats/ht10.jpg" },  
+            { name: "Pork Pie Hat", price: "KSH 3,200", image: "images folder/hats/ht11.jpg" },  
+            { name: "Boater Hat", price: "KSH 4,000", image: "images folder/hats/ht12.jpg" },  
+            { name: "Flat Cap", price: "KSH 2,700", image: "images folder/hats/ht13.jpg" },  
+        ];
+
+        const generateCards = () => {
+            const container = document.getElementById('hatContainer');
+            hats.forEach(hat => {
+                const card = document.createElement('div');
+                card.className = 'hat-card';
+                card.innerHTML = `
+                    <div class="image-container">
+                        <img src="${hat.image}" alt="${hat.name}" class="hat-image">
+                        <div class="hover-overlay">
+                            <button class="buy-button" data-name="${hat.name}" data-price="${hat.price}" data-image="${hat.image}">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="hat-info">
+                        <h3 class="hat-name">${hat.name}</h3>
+                        <p class="hat-price">${hat.price}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+    
+                // Add event listener to the "Quick View" button  
+                const quickViewButton = card.querySelector('.buy-button');  
+                quickViewButton.addEventListener('click', () => {  
+                    const hatImage = quickViewButton.getAttribute('data-image');  
+                    const hatName = quickViewButton.getAttribute('data-name');  
+                    const hatPrice = quickViewButton.getAttribute('data-price');  
+                    const modal = document.getElementById('myModal');  
+                    const modalImg = document.getElementById('img01');  
+                    const captionText = document.getElementById('caption');  
+    
+                    // Set the modal image source and caption  
+                    modalImg.src = hatImage;  
+                    captionText.innerHTML = hatName;  
+    
+                    // Set the data attributes for cart and buy buttons  
+                    document.getElementById('modalCartButton').setAttribute('data-name', hatName);  
+                    document.getElementById('modalCartButton').setAttribute('data-price', hatPrice);  
+                    document.getElementById('modalBuyButton').setAttribute('data-price', hatPrice);  
+    
+                    // Display the modal  
+                    modal.style.display = "block";  
+                });  
+            });
+        }
+    
+        // Add to Cart function  
+        const addToCart = (name, price) => {  
+            alert(`${name} has been added to the cart at ${price}`);  
+            // Implement actual add to cart functionality here  
+        }  
+    
+        // Redirect to Payment function  
+        const redirectToPayment = (price) => {  
+            const paymentMethod = prompt("Choose your payment method: 1. KCB Bank 2. Mpesa 3. Equity Bank");  
+            let url = "";  
+    
+            switch(paymentMethod) {  
+                case "1":  
+                    url = `https://ke.kcbgroup.com/ways-of-banking/pesa-link=${price}`;  
+                    break;  
+                case "2":  
+                    url = `https://www.safaricom.co.ke/main-mpesa/m-pesa-services/do-more-with-m-pesa/m-pesa-api=${price}`;  
+                    break;  
+                case "3":  
+                    url = `https://equityonline.equitygroupholdings.com/en/access/login=${price}`;  
+                    break;  
+                default:  
+                    alert("Invalid payment method");  
+                    return;  
+            }  
+    
+            window.location.href = url;  
+        }  
+    
+        // Close modal function  
+        const closeModal = () => {  
+            const modal = document.getElementById('myModal');  
+            modal.style.display = "none";  
+        }  
+    
+        // Event listeners for closing the modal  
+        const modal = document.getElementById('myModal');  
+        const closeButton = document.querySelector('.close');  
+    
+        // Close modal when the user clicks on the close button  
+        closeButton.addEventListener('click', closeModal);  
+        
+        // Close modal when the user double clicks the image in the modal  
+        modal.addEventListener('dblclick', closeModal);  
+    
+        // Event listeners for modal buttons  
+        document.getElementById('modalCartButton').addEventListener('click', () => {  
+            const hatName = document.getElementById('modalCartButton').getAttribute('data-name');  
+            const hatPrice = document.getElementById('modalCartButton').getAttribute('data-price');  
+            addToCart(hatName, hatPrice);  
+        });  
+        document.getElementById('modalBuyButton').addEventListener('click', () => {  
+            const hatPrice = document.getElementById('modalBuyButton').getAttribute('data-price');  
+            redirectToPayment(hatPrice);  
+        });  
+
+        document.addEventListener('DOMContentLoaded', () => {
+            animateTitle();
+            generateCards();
+        });
+    </script>
+</body>
+</html>

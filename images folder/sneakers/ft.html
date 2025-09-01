@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+<link href="https://fonts.googleapis.com/css?family=Poppins:700,400&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fashion Wardrobe</title>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', function() {
+        navLinks.classList.toggle('open');
+    });
+});
+</script>
+    <style>
+      /* General Reset and Body */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background: #f8f9fa;
+    font-family: 'Arial', sans-serif;
+}
+/* Google Fonts */
+body, .logo, .hero-title-gradient, .nav-links a {
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+/* Gradient Header Background & Glassmorphism */
+.main-header {
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 2.5rem;
+    animation: fadeIn 1.2s;
+}
+.glassy {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 24px;
+    margin: 2rem auto 0 auto;
+    max-width: 1100px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+
+/* Discount Banner */
+.discount-banner {
+    background: linear-gradient(90deg, #ff6b6b, #4fd1c5);
+    color: #fff;
+    text-align: center;
+    padding: 0.5rem 0;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 1rem;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 2px 8px #0002;
+    position: relative;
+    z-index: 3;
+}
+
+/* Logo with Floating Animation */
+.logo {
+    font-size: 2.2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 2px 8px #4fd1c588;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+.floating-logo {
+    animation: floatLogo 2.5s ease-in-out infinite alternate;
+}
+@keyframes floatLogo {
+    0% { transform: translateY(0);}
+    100% { transform: translateY(-8px);}
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    position: relative;
+    padding: 0.2em 0.7em;
+    transition: color 0.3s;
+    overflow: hidden;
+}
+.nav-links a.active,
+.nav-links a[style*="color:#ff6b6b"] {
+    color: #ff6b6b;
+    font-weight: bold;
+}
+.nav-links a::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 0;
+    background: linear-gradient(90deg, #ff6b6b, #4fd1c5);
+    transition: width 0.3s;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+.nav-links a:hover {
+    color: #4fd1c5;
+}
+
+/* Cart Icon */
+.cart-link {
+    position: relative;
+    margin-left: 1.5rem;
+}
+.cart-icon {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    background: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/cart3.svg') no-repeat center/contain;
+    filter: drop-shadow(0 2px 8px #4fd1c588);
+    transition: transform 0.3s;
+}
+.cart-link:hover .cart-icon {
+    transform: scale(1.18) rotate(-10deg);
+}
+
+/* Hamburger Menu (Mobile) */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2.2rem;
+    color: #fff;
+    cursor: pointer;
+    margin-left: 1.5rem;
+    z-index: 10;
+}
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.22);
+    border-radius: 24px;
+    padding: 0.2rem 1rem;
+    margin-left: 2rem;
+    transition: box-shadow 0.3s;
+    box-shadow: 0 2px 8px #4fd1c588;
+}
+.search-bar input {
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 0.7rem 0.5rem;
+    font-size: 1rem;
+    width: 120px;
+    transition: width 0.4s cubic-bezier(.4,2,.6,1);
+    color: #181818;
+}
+.search-bar input:focus {
+    width: 220px;
+    background: #fff;
+    border-radius: 24px;
+}
+.search-bar button {
+    background: none;
+    border: none;
+    color: #4fd1c5;
+    font-size: 1.3rem;
+    cursor: pointer;
+    margin-left: 0.5rem;
+    transition: color 0.3s;
+}
+.search-bar button:hover {
+    color: #ff6b6b;
+}
+.search-icon {
+    font-size: 1.3rem;
+}
+
+/* Gradient Hero Title with Shadow */
+.hero-title-gradient {
+    font-size: 2.7rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 2.5rem 0 0.5rem 0;
+    background: linear-gradient(90deg, #fff, #ff6b6b, #4fd1c5, #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 8px #4fd1c588;
+    letter-spacing: 1px;
+}
+.hero-title-gradient span {
+    background: linear-gradient(90deg, #ff6b6b, #4fd1c5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Responsive Styles */
+@media (max-width: 900px) {
+    .glassy {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+    .nav-links {
+        flex-direction: column;
+        gap: 1rem;
+        background: rgba(0,0,0,0.85);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 1.5rem 0;
+        border-radius: 0 0 24px 24px;
+        display: none;
+    }
+    .nav-links.open {
+        display: flex;
+    }
+    .hamburger {
+        display: block;
+    }
+    .search-bar {
+        margin: 1rem 0 0 0;
+        width: 100%;
+    }
+    .logo {
+        font-size: 1.5rem;
+    }
+    .hero-title-gradient {
+        font-size: 2rem;
+    }
+}
+/* Women Header */
+header {
+    background-image: url('images folder/dresses/dr10.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 4rem 5%;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    animation: headerFadeIn 1s ease-in-out;
+}
+@keyframes headerFadeIn {
+    from { opacity: 0; transform: translateY(-20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+.logo {
+    font-size: 2.2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+.nav-links {
+    margin-top: 1.5rem;
+}
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin: 0 1.2rem;
+    transition: color 0.3s;
+}
+.nav-links a.active,
+.nav-links a[style*="color:#ff6b6b"] {
+    color: #ff6b6b;
+    font-weight: bold;
+    text-decoration: underline;
+}
+.nav-links a:hover {
+    color: #ff6b6b;
+}
+
+/.hero {
+    background: linear-gradient(270deg, #ff6b6b, #4fd1c5, #181818, #ff6b6b);
+    background-size: 800% 800%;
+    animation: gradientMove 16s ease infinite;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    font-size: 2rem;
+    padding: 0 1rem;
+    position: relative;
+    overflow: hidden;
+}
+@keyframes gradientMove {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        .su {
+            width: 50%;
+            float: right; /* or use flexbox/grid if preferred */
+            height: auto; /* adjust as needed */
+          }
+          
+          /* Keep your existing styles for .search-bar input and button unchanged */
+
+        .hero p {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .hero button {
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            background-color: #ff4d4d;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+.hero button:hover {
+    background-color: #e60000;
+    transform: scale(1.08);
+    box-shadow: 0 0 16px 2px #ff6b6b88, 0 2px 8px #0002;
+    transition: all 0.3s cubic-bezier(.4,2,.6,1);
+}
+   
+          
+          /* Keep your existing styles for .search-bar input and button unchanged */
+
+        .search-bar {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .search-bar input {
+            margin-top: 2rem;
+            width: 40%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+   .search-suggestions li {
+    margin: 0.3rem 0.5rem;
+    padding: 0.8rem 1.2rem;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.18);
+    box-shadow: 0 4px 16px 0 rgba(79,209,197,0.08), 0 1.5px 6px #0001;
+    color: #181818;
+    font-size: 1.08rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 
+        background 0.25s cubic-bezier(.4,2,.6,1),
+        box-shadow 0.25s,
+        transform 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.search-suggestions li::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: -40px;
+    top: 0;
+    width: 40px;
+    height: 100%;
+    background: linear-gradient(120deg, #4fd1c5 0%, #ff6b6b 100%);
+    opacity: 0.13;
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+.search-suggestions li:hover {
+    background: rgba(79,209,197,0.18);
+    color: #fff;
+    box-shadow: 0 8px 32px 0 #4fd1c588, 0 2px 8px #0002;
+    transform: scale(1.04) translateX(4px);
+}
+
+        .search-bar button {
+            
+            margin-left: -3rem;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            background-color: #ff4d4d;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .search-bar button:hover {
+    background-color: #4fd1c5;
+    color: #181818;
+    box-shadow: 0 0 12px 2px #4fd1c588;
+    transform: scale(1.06);
+}
+.hero button,
+.search-bar button,
+.buy-button,
+.cart-button {
+    box-shadow: 6px 6px 16px #18181844, -6px -6px 16px #ffffff22;
+    border: none;
+    outline: none;
+}
+
+.hero button:active,
+.search-bar button:active,
+.buy-button:active,
+.cart-button:active {
+    box-shadow: inset 2px 2px 8px #18181844, inset -2px -2px 8px #ffffff22;
+}
+.top-section-flex {
+    display: flex;
+    width: 100vw;
+    min-height: 60vh;
+    margin: 120px 0 0 0;
+    gap: 0;
+    align-items: stretch;
+    justify-content: stretch;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    max-width: none;
+    box-sizing: border-box;
+}
+.futuristic-carousel,
+.hero {
+    flex: 1 1 0;
+    min-width: 0;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    height: 100%;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 #4fd1c588, 0 2px 8px #0002;
+    overflow: hidden;
+}
+.futuristic-carousel {
+    background: linear-gradient(120deg, #181818 60%, #4fd1c5 100%);
+    position: relative;
+     display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    height: 60vh; /* Match .hero */
+    min-height: 60vh;
+}
+.hero {
+    background: linear-gradient(270deg, #ff6b6b, #4fd1c5, #181818, #ff6b6b);
+    background-size: 800% 800%;
+    animation: gradientMove 16s ease infinite;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    min-height: 60vh;
+}
+@media (max-width: 900px) {
+    .top-section-flex {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100vw;
+        margin-left: 0;
+        margin-right: 0;
+        left: 0;
+        right: 0;
+    }
+    .futuristic-carousel, .hero {
+        max-width: 100vw;
+        min-width: 0;
+        height: auto;
+        border-radius: 0;
+    }
+    .glass-overlay {
+        border-radius: 0;
+    }
+}
+
+
+.carousel-track {
+    display: flex;
+    flex: 1 1 0;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(.4,2,.6,1);
+    will-change: transform;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%; /* Fill parent height */
+    object-fit: cover;
+    opacity: 0.7;
+    filter: blur(1px) grayscale(20%);
+    transition: opacity 0.5s, filter 0.5s;
+    border-radius: 24px;
+    box-shadow: 0 4px 24px #4fd1c5aa;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    filter: blur(0) grayscale(0%);
+    box-shadow: 0 8px 32px #ff6b6b88, 0 2px 8px #4fd1c588;
+    z-index: 2;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(120deg, #4fd1c5 0%, #ff6b6b 100%);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 2rem;
+    cursor: pointer;
+    box-shadow: 0 0 24px #4fd1c588;
+    transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+    z-index: 10;
+    opacity: 0.85;
+}
+.carousel-btn:hover {
+    background: linear-gradient(120deg, #ff6b6b 0%, #4fd1c5 100%);
+    box-shadow: 0 0 32px #ff6b6b88;
+    transform: scale(1.12);
+    opacity: 1;
+}
+.carousel-btn.prev { left: 16px; }
+.carousel-btn.next { right: 16px; }
+
+.carousel-dots {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.7rem;
+    z-index: 10;
+}
+.carousel-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff4;
+    border: 2px solid #4fd1c5;
+    transition: background 0.3s, border 0.3s, transform 0.2s;
+    cursor: pointer;
+}
+.carousel-dot.active {
+    background: #4fd1c5;
+    border: 2px solid #ff6b6b;
+    transform: scale(1.2);
+    box-shadow: 0 0 8px #ff6b6b88;
+}
+ .glass-overlay {
+    background: rgba(255,255,255,0.12);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 2rem;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+} 
+.carousel-track {
+    display: flex;
+    transition: transform 0.8s cubic-bezier(.4,2,.6,1);
+    will-change: transform;
+    height: 100%;
+}
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+    filter: none;
+    transition: opacity 0.5s, filter 0.5s;
+    border-radius: 24px;
+    box-shadow: 0 4px 24px #4fd1c5aa;
+}
+/* Featured Products */
+.featured-products-section {
+    padding: 4rem 0 2rem 0;
+    background: #fff;
+}
+.section-title-3d {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    color: #181818;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px #4fd1c588;
+}
+.featured-products-grid {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.featured-card-3d {
+    background: rgba(255,255,255,0.13);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 #4fd1c588, 0 2px 8px #0002;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 2rem 1.5rem;
+    width: 320px;
+    color: #181818;
+    font-size: 1.1rem;
+    font-style: italic;
+    transform: perspective(600px) rotateY(-6deg) scale(0.98);
+    transition: transform 0.5s cubic-bezier(.4,2,.6,1), box-shadow 0.5s;
+    opacity: 0;
+    animation: fadeInUp 1.2s forwards;
+}
+.featured-card-3d img {
+    width: 100%;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 24px #4fd1c5aa;
+}
+.featured-card-3d:hover {
+    transform: perspective(600px) rotateY(0deg) scale(1.04);
+    box-shadow: 0 16px 48px 0 #ff6b6b88, 0 2px 8px #4fd1c588;
+}
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(60px) scale(0.9) rotateY(-20deg);}
+    100% { opacity: 1; transform: perspective(600px) rotateY(-6deg) scale(0.98);}
+}
+
+/* Testimonials */
+.testimonials-section {
+    background: linear-gradient(120deg, #4fd1c5 0%, #181818 100%);
+    padding: 4rem 0 6rem 0;
+}
+.testimonials-grid {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.testimonial-card-3d {
+    background: rgba(255,255,255,0.13);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 #4fd1c588, 0 2px 8px #0002;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 2rem 1.5rem;
+    width: 320px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-style: italic;
+    transform: perspective(600px) rotateY(-6deg) scale(0.98);
+    transition: opacity 0.4s cubic-bezier(.4,2,.6,1);
+    opacity: 0;
+}
+.testimonial-card-3d span {
+    display: block;
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-style: normal;
+    color: #4fd1c5;
+    font-weight: bold;
+}
+.testimonial-card-3d:hover {
+    transform: perspective(600px) rotateY(0deg) scale(1.04);
+    box-shadow: 0 16px 48px 0 #ff6b6b88, 0 2px 8px #4fd1c588;
+}
+
+/* Back to Top Button */
+#backToTopBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: none;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    z-index: 1000;
+}
+/* Animated Banner/Slider Styles */
+.main-slider {
+  position: relative;
+  width: 100vw;
+  min-height: 340px;
+  overflow: hidden;
+  margin: 0 auto 3rem auto;
+  box-shadow: 0 8px 32px 0 #4fd1c588;
+  border-radius: 24px;
+  animation: fadeIn 1.2s;
+}
+.parallax-bg {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+.slider-track {
+  display: flex;
+  transition: transform 1s cubic-bezier(.4,2,.6,1);
+  height: 340px;
+}
+.slide {
+  min-width: 100vw;
+  height: 340px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.8s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+.slide-overlay {
+  background: rgba(0,0,0,0.38);
+  color: #fff;
+  padding: 2.5rem 3rem;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 4px 24px #4fd1c588;
+  animation: fadeInUp 1.2s;
+}
+.slide-overlay h2 {
+  font-size: 2.2rem;
+  font-family: 'Poppins', serif;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+}
+.slide-overlay .gold {
+  color: #e6b800;
+}
+.cta-btn {
+  background: linear-gradient(90deg, #ff6b6b, #4fd1c5);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 0.8rem 2rem;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background 0.3s, transform 0.3s;
+}
+.cta-btn:hover {
+  background: linear-gradient(90deg, #4fd1c5, #ff6b6b);
+  transform: scale(1.08);
+}
+.slider-dots {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.7rem;
+  z-index: 10;
+}
+.slider-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff4;
+  border: 2px solid #4fd1c5;
+  transition: background 0.3s, border 0.3s, transform 0.2s;
+  cursor: pointer;
+}
+.slider-dot.active {
+  background: #4fd1c5;
+  border: 2px solid #ff6b6b;
+  transform: scale(1.2);
+  box-shadow: 0 0 8px #ff6b6b88;
+}
+@media (max-width: 700px) {
+  .main-slider, .slider-track, .slide { min-height: 180px; height: 180px; }
+  .slide-overlay { padding: 1rem 0.5rem; }
+  .slide-overlay h2 { font-size: 1.2rem; }
+}
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(60px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+.category-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin: 3rem 0 2rem 0;
+}
+.category-card {
+  background: rgba(255,255,255,0.18);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px #b5ead788;
+  padding: 1.5rem 1.2rem;
+  width: 220px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  opacity: 0;
+  animation: fadeInUp 1s forwards;
+}
+.category-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+.category-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 32px #e6b80088;
+}
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(40px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+.product-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px #b5ead788;
+  padding: 1.2rem;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+  opacity: 0;
+  animation: fadeInUp 1s forwards;
+}
+.product-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  min-height: 180px;
+  object-fit: cover;
+}
+.product-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 32px #e6b80088;
+}
+.badge.hot {
+  position: absolute;
+  top: 1rem; left: 1rem;
+  background: #e6b800;
+  color: #fff;
+  padding: 0.3rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 0 #e6b80044;}
+  50% { box-shadow: 0 0 16px 8px #e6b80044;}
+}
+.quick-view, .add-cart {
+  margin: 0.5rem 0.3rem 0 0;
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: 18px;
+  background: #b5ead7;
+  color: #181818;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.add-cart .heart {
+  color: #ff6b6b;
+  font-size: 1.2rem;
+  margin-right: 0.3rem;
+  animation: none;
+  transition: transform 0.2s;
+}
+.add-cart:hover .heart {
+  animation: bounce 0.5s;
+  transform: scale(1.2);
+}
+@keyframes bounce {
+  0%,100% { transform: scale(1);}
+  50% { transform: scale(1.4);}
+}
+.accordion { background: #b5ead7; color: #181818; cursor: pointer; padding: 1rem; border: none; border-radius: 18px; width: 100%; text-align: left; font-size: 1.1rem; transition: background 0.3s;}
+.panel { display: none; padding: 1rem 0; }
+.accordion.active + .panel { display: block; animation: fadeIn 0.7s; }
+.tryon-btn { background: #e6b800; color: #fff; border: none; border-radius: 18px; padding: 0.7rem 1.5rem; margin-top: 1rem; cursor: pointer; }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 100; }
+.modal-content { background: #fff; padding: 2rem; border-radius: 18px; position: relative; }
+.close { position: absolute; top: 1rem; right: 1rem; cursor: pointer; font-size: 2rem; }
+    
+.reviews-section { background: #fff; padding: 3rem 0; }
+.reviews-carousel { display: flex; gap: 2rem; overflow-x: auto; }
+.review-card { background: #f8e1e7; border-radius: 18px; padding: 1.2rem; min-width: 260px; box-shadow: 0 4px 24px #b5ead788; }
+.profile-pic { width: 48px; height: 48px; border-radius: 50%; margin-bottom: 0.7rem; }
+.stars .star { color: #e6b800; font-size: 1.3rem; transition: color 0.3s; }
+.stars .star:hover, .stars .star:hover ~ .star { color: #b5ead7; }
+
+.flash-sale { background: #e6b800; color: #fff; text-align: center; padding: 1rem; font-size: 1.2rem; border-radius: 18px; margin: 2rem auto; width: fit-content; }
+.coupon-popup { display: none; position: fixed; bottom: 2rem; right: 2rem; background: #fff; border-radius: 18px; box-shadow: 0 4px 24px #e6b80088; padding: 2rem; z-index: 1000; }
+.coupon-content .close-coupon { position: absolute; top: 1rem; right: 1rem; cursor: pointer; font-size: 2rem; }
+
+.lookbook-grid { column-count: 3; column-gap: 1.5rem; }
+.lookbook-card { break-inside: avoid; margin-bottom: 1.5rem; position: relative; }
+.lookbook-card img { width: 100%; border-radius: 18px; }
+.wishlist-btn { position: absolute; top: 1rem; right: 1rem; background: #fff; border: none; border-radius: 50%; font-size: 1.2rem; color: #e6b800; cursor: pointer; box-shadow: 0 2px 8px #b5ead788; }
+.wishlist-btn:hover { background: #e6b800; color: #fff; }
+
+footer { background: #181818; color: #fff; padding: 2rem 0; }
+.trust-badges { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1.5rem; }
+.trust-icon, .pay-icon { width: 48px; filter: drop-shadow(0 2px 8px #b5ead788); transition: filter 0.3s; }
+.pay-icon { filter: drop-shadow(0 2px 8px #e6b80088); }
+.trust-icon:hover, .pay-icon:hover { filter: drop-shadow(0 0 16px #e6b800); }
+.footer-links { display: flex; gap: 2rem; justify-content: center; }
+.footer-section { flex: 1; }
+.footer-accordion { background: #b5ead7; color: #181818; border: none; border-radius: 18px; padding: 0.7rem 1.5rem; margin-bottom: 0.5rem; cursor: pointer; width: 100%; }
+.footer-panel { display: none; padding: 0.5rem 0; }
+.footer-accordion.active + .footer-panel { display: block; }
+
+
+.newsletter-signup { display: flex; gap: 0.5rem; }
+.newsletter-signup input { border-radius: 18px; border: none; padding: 0.7rem 1rem; }
+.newsletter-signup button { background: #e6b800; color: #fff; border: none; border-radius: 18px; padding: 0.7rem 1.5rem; cursor: pointer; }
+
+.social-sidebar { position: fixed; left: 0; top: 40%; z-index: 100; display: flex; flex-direction: column; gap: 1rem; }
+.insta-feed { background: #e6b800; color: #fff; border-radius: 18px; padding: 0.7rem 1.5rem; text-decoration: none; font-weight: bold; }
+.share-btn { background: #b5ead7; color: #181818; border: none; border-radius: 18px; padding: 0.7rem 1.5rem; cursor: pointer; }
+.share-btn:hover { background: #e6b800; color: #fff; }
+</style>
+</head>  
+<body>  
+ <header class="main-header">
+  <div class="discount-banner">🚚 Free Shipping on All Orders!</div>
+  <div class="header-content glassy">
+    <div class="logo floating-logo">THE FASHION WARDROBE</div>
+    <nav class="nav-links" id="navLinks">
+      <a href="trial.html">Home</a>
+      <a href="Men.html" class="active">Men</a>
+      <a href="cart.html" class="cart-link">
+        <span class="cart-icon"></span>
+      </a>
+    </nav>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+    <div class="search-bar">
+      <input type="text" placeholder="Search for Men's fashion...">
+      <button><span class="search-icon">&#128269;</span></button>
+    </div>
+  </div>
+  <h1 class="hero-title-gradient">Discover <span>Men's Fashion</span></h1>
+</header>
+
+ <!-- Hero + Carousel Side by Side -->
+<div class="top-section-flex">
+  <div class="hero">
+    <div class="glass-overlay">
+      <h2 id="greeting" style="font-size:1.5rem; font-weight:400; margin-bottom:1rem;"></h2>
+      <h1>Discover Men's Fashion</h1>
+      <p>Elegant, trendy, and premium outfits for every gentleman</p>
+      <button>Shop Men's</button>
+      <div class="search-bar" style="margin-top: 1rem;">
+        <input type="text" placeholder="Search for women's dresses...">
+        <ul id="search-suggestions" class="search-suggestions"></ul>
+        <button>Search</button>
+      </div>
+    </div>
+  </div>
+  <div class="carousel futuristic-carousel">
+    <div class="carousel-track">
+      <img src="images folder/trousers/tr11.jpg" alt="tr11" class="carousel-slide active">
+      <img src="images folder/tshirt img/tsh10.jpg" alt="tsh10" class="carousel-slide">
+      <img src="images folder/jackets/jk1 (1).jpg" alt="jk11" class="carousel-slide">
+       <img src="images folder/jackets/jk1 (11).jpg" alt="jk1" class="carousel-slide">
+        <img src="images folder/trousers/tr12.jpg" alt="tr12" class="carousel-slide">
+         <img src="images folder/tshirt img/tsh5.jpg" alt="tsh5" class="carousel-slide">
+      <!-- Add more women's product images as needed -->
+    </div>
+    <button class="carousel-btn prev">&#10094;</button>
+    <button class="carousel-btn next">&#10095;</button>
+    <div class="carousel-dots"></div>
+  </div>
+</div>
+<!-- Featured Products Section -->
+<section class="featured-products-section">
+  <h2 class="section-title-3d">🔥 Trending Now</h2>
+  <div class="featured-products-grid">
+  <a href="dresses.html" class="featured-card-3d animated-style-card" style="text-decoration:none; color:inherit;">
+  <img src="images folder/trousers/tr2.jpg" alt="Featured 1">
+  <h3>Elegant outfits</h3>
+  <p>Perfect for every occasion</p>
+</a>
+<a href="jackets.html" class="featured-card-3d animated-style-card" style="text-decoration:none; color:inherit;">
+  <img src="images folder/jackets/jk1 (2).jpg" alt="Featured 2">
+  <h3>Stylish jackets</h3>
+  <p>Modern and comfortable</p>
+</a>
+<a href="tshirts.html" class="featured-card-3d animated-style-card" style="text-decoration:none; color:inherit;">
+  <img src="images folder/tshirt img/tsh2.jpg" alt="Featured 3">
+  <h3>Trendy tshirts</h3>
+  <p>Chic and versatile</p>
+</a>
+  </div>
+</section>
+<!-- Animated Banner/Slider -->
+<section class="main-slider parallax-bg">
+  <div class="slider-track">
+    <div class="slide active" style="background-image:url('images folder/trousers/tr3.jpg')">
+      <div class="slide-overlay">
+        <h2>New Summer Collection – <span class="gold">30% Off!</span></h2>
+        <button class="cta-btn">Shop Now</button>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('images folder/jackets/jk1\ \(3\).jpg')">
+      <div class="slide-overlay">
+        <h2>Chic Skirts for Every Mood</h2>
+        <button class="cta-btn">Shop jackets</button>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('images folder/tshirt img/tsh3.jpg')">
+      <div class="slide-overlay">
+        <h2>Trendy tshirt – Just Arrived!</h2>
+        <button class="cta-btn">Shop tshirts</button>
+      </div>
+    </div>
+  </div>
+  <div class="slider-dots"></div>
+</section>
+<section class="category-cards">
+  <div class="category-card" data-category="trousers">
+    <img src="images folder/trousers/tr4.jpg" alt="trousers">
+    <h3>Trousers</h3>
+  </div>
+  <div class="category-card" data-category="jackets">
+    <img src="images folder/jackets/jk1 (4).jpg" alt="jackets">
+    <h3>Jacket</h3>
+  </div>
+  <div class="category-card" data-category="tshirts">
+    <img src="images folder/tshirt img/tsh5.jpg" alt="tshirts">
+    <h3>tshirts</h3>
+  </div>
+</section>
+<section class="products-section">
+  <h2 class="section-title-3d">🔥 Trending & New Arrivals</h2>
+  <div class="products-grid">
+    <div class="product-card" data-category="trousers">
+      <img data-src="images folder/trousers/tr5.jpg" alt="trouser "5 class="lazy">
+      <span class="badge hot">Hot</span>
+      <h4>Summer Maxi trouser</h4>
+      <button class="quick-view">Quick View</button>
+      <button class="add-cart"><span class="heart">&#10084;</span> Add to Cart</button>
+    </div>
+    <!-- Repeat for more products, change data-category as needed -->
+  </div>
+</section>
+<section class="size-guide">
+  <button class="accordion">How to Choose Your Size</button>
+  <div class="panel">
+    <img src="images folder/size-guide.png" alt="Size Guide" style="width:100%;max-width:400px;">
+    <p>Measure your bust, waist, and hips as shown. Compare with our chart for the perfect fit!</p>
+    <button class="tryon-btn">Virtual Try-On</button>
+  </div>
+</section>
+<div id="tryon-modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>Virtual Size Calculator</h3>
+    <!-- Add your calculator form here -->
+  </div>
+</div>
+<section class="reviews-section">
+  <h2>Customer Reviews</h2>
+  <div class="reviews-carousel">
+    <div class="review-card">
+      <img src="images folder/users/user1.jpg" class="profile-pic" alt="User 1">
+      <div class="stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9734;</span></div>
+      <p>"Absolutely love the dress! Fits perfectly."</p>
+      <span>- Jane, Nairobi</span>
+    </div>
+    <!-- More review cards -->
+  </div>
+</section>
+<section class="promo-section">
+  <div class="flash-sale">
+    <span>Flash Sale: Ends in <span id="countdown"></span>!</span>
+  </div>
+</section>
+<div class="coupon-popup" id="couponPopup">
+  <div class="coupon-content">
+    <span class="close-coupon">&times;</span>
+    <h3>Use code <b>SUMMER30</b> for 30% Off!</h3>
+  </div>
+</div>
+<section class="lookbook-section">
+  <h2>Shop the Look</h2>
+  <div class="lookbook-grid">
+    <div class="lookbook-card">
+      <img src="images folder/lookbook/look1.jpg" alt="Look 1">
+      <button class="wishlist-btn">♡ Save</button>
+    </div>
+    <!-- More lookbook cards -->
+  </div>
+</section>
+<footer>
+  <div class="trust-badges">
+    <img src="images folder/ssl.png" alt="SSL Secure" class="trust-icon">
+    <img src="images folder/returns.png" alt="Free Returns" class="trust-icon">
+    <img src="images folder/visa.png" alt="Visa" class="pay-icon">
+    <img src="images folder/paypal.png" alt="PayPal" class="pay-icon">
+  </div>
+  <div class="footer-links">
+    <div class="footer-section">
+      <button class="footer-accordion">Shipping & Returns</button>
+      <div class="footer-panel">Free shipping on all orders. 30-day returns.</div>
+    </div>
+    <div class="footer-section">
+      <button class="footer-accordion">Contact</button>
+      <div class="footer-panel">Email: support@fashionwardrobe.com</div>
+    </div>
+    <form class="newsletter-signup">
+      <input type="email" placeholder="Your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</footer>
+<aside class="social-sidebar">
+  <a href="https://instagram.com/yourbrand" target="_blank" class="insta-feed">#YourBrand</a>
+  <!-- Add Instagram feed embed or images here -->
+  <button class="share-btn">Share</button>
+</aside>
+    <button id="backToTopBtn">Back to Top</button> <!-- Back to Top Button -->
+
+    <script>
+   document.addEventListener('DOMContentLoaded', function() {
+    // Back to Top Button
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+        if (backToTopBtn) backToTopBtn.style.display = (window.scrollY > 200) ? 'block' : 'none';
+    });
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+ 
+
+    // Smooth Scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // Carousel Functionality (Sliding)
+    const track = document.querySelector('.carousel-track');
+    const slides = document.querySelectorAll('.carousel-slide');
+    const prevBtn = document.querySelector('.carousel-btn.prev');
+    const nextBtn = document.querySelector('.carousel-btn.next');
+    const dotsContainer = document.querySelector('.carousel-dots');
+    let current = 0;
+
+    function updateCarousel() {
+        if (track) {
+            track.style.transform = `translateX(-${current * 100}%)`;
+        }
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === current);
+        });
+        if (dotsContainer) {
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = 'carousel-dot' + (i === current ? ' active' : '');
+                dot.onclick = () => { current = i; updateCarousel(); };
+                dotsContainer.appendChild(dot);
+            });
+        }
+    }
+    if (prevBtn && nextBtn) {
+        prevBtn.onclick = () => { current = (current - 1 + slides.length) % slides.length; updateCarousel(); };
+        nextBtn.onclick = () => { current = (current + 1) % slides.length; updateCarousel(); };
+    }
+    updateCarousel();
+       updateCarousel();
+
+// Auto-rotate carousel every 4 seconds
+setInterval(() => {
+    current = (current + 1) % slides.length;
+    updateCarousel();
+}, 4000);
+
+   
+});
+// Animated Banner/Slider JS
+document.addEventListener('DOMContentLoaded', function() {
+  const slides = document.querySelectorAll('.main-slider .slide');
+  const dotsContainer = document.querySelector('.main-slider .slider-dots');
+  let current = 0;
+
+  function updateSlider() {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === current);
+    });
+    if (dotsContainer) {
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'slider-dot' + (i === current ? ' active' : '');
+        dot.onclick = () => { current = i; updateSlider(); };
+        dotsContainer.appendChild(dot);
+      });
+    }
+  }
+  updateSlider();
+  setInterval(() => {
+    current = (current + 1) % slides.length;
+    updateSlider();
+  }, 4000);
+});
+document.querySelectorAll('.category-card').forEach(card => {
+  card.addEventListener('click', function() {
+    const cat = this.dataset.category;
+    document.querySelectorAll('.product-card').forEach(prod => {
+      prod.style.display = (cat === 'all' || prod.dataset.category === cat) ? '' : 'none';
+    });
+  });
+});
+// Lazy load images
+document.addEventListener('DOMContentLoaded', function() {
+  const lazyImgs = document.querySelectorAll('img.lazy');
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        img.src = img.dataset.src;
+        img.classList.remove('lazy');
+        obs.unobserve(img);
+      }
+    });
+  }, { threshold: 0.1 });
+  lazyImgs.forEach(img => observer.observe(img));
+});
+// Accordion
+document.querySelector('.accordion').onclick = function() {
+  this.classList.toggle('active');
+  this.nextElementSibling.style.display = this.classList.contains('active') ? 'block' : 'none';
+};
+// Modal
+document.querySelector('.tryon-btn').onclick = function() {
+  document.getElementById('tryon-modal').style.display = 'flex';
+};
+document.querySelector('.close').onclick = function() {
+  document.getElementById('tryon-modal').style.display = 'none';
+};
+// Countdown Timer
+function startCountdown(duration, display) {
+  let timer = duration, minutes, seconds;
+  setInterval(function () {
+    minutes = parseInt(timer / 60, 10);
+    seconds = parseInt(timer % 60, 10);
+    display.textContent = minutes + "m " + seconds + "s";
+    if (--timer < 0) timer = 0;
+  }, 1000);
+}
+document.addEventListener('DOMContentLoaded', function() {
+  const countdown = document.getElementById('countdown');
+  if (countdown) startCountdown(150*60, countdown); // 2h 30m
+  // Coupon popup
+  setTimeout(() => {
+    document.getElementById('couponPopup').style.display = 'block';
+  }, 5000);
+  document.querySelector('.close-coupon').onclick = function() {
+    document.getElementById('couponPopup').style.display = 'none';
+  };
+});
+document.querySelectorAll('.footer-accordion').forEach(btn => {
+  btn.onclick = function() {
+    this.classList.toggle('active');
+    this.nextElementSibling.style.display = this.classList.contains('active') ? 'block' : 'none';
+  };
+});
+document.querySelector('.newsletter-signup').onsubmit = function(e) {
+  const email = this.querySelector('input[type="email"]');
+  if (!email.value.match(/^[^@]+@[^@]+\.[^@]+$/)) {
+    email.style.border = '2px solid #ff6b6b';
+    e.preventDefault();
+  }
+};
+
+
+    </script>
+</body>
+</html>
